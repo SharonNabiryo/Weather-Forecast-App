@@ -3,12 +3,12 @@
 
 ## Helpful Resources
 
-(https://vite.dev/guide/#trying-vite-online)[Vite Starter Templates]
+[Vite Starter Templates](https://vite.dev/guide/#trying-vite-online)
 You have the option of choosing between JavaScript and TypeScript for eachh of these frameworks.  I recommend that you stick with JavaScript, however, if you are familiar with Typscript feel free to choose this as well.
 
-(https://docs.gitlab.com/ci/yaml/)[GitLab Yml Syntax References]
+[GitLab Yml Syntax References](https://docs.gitlab.com/ci/yaml/)
 This should help with your yml creation for this week.  You can see a tutorial here as well:
-(https://docs.gitlab.com/tutorials/build_application/)[Tutorials]
+[Tutorials](https://docs.gitlab.com/tutorials/build_application/)
 
 ## Complete all tasks.
 My recommendation is that you use the React Template as there is enormous community support behind React.  You will have more resources at your disposal, especially with the Google Maps API. 
