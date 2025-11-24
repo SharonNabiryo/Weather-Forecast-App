@@ -4,10 +4,13 @@
 ## Helpful Resources
 
 [Vite Starter Templates](https://vite.dev/guide/#trying-vite-online)
-You have the option of choosing between JavaScript and TypeScript for eachh of these frameworks.  I recommend that you stick with JavaScript, however, if you are familiar with Typscript feel free to choose this as well.
+
+You have the option of choosing between JavaScript and TypeScript for each of these frameworks.  I recommend that you stick with JavaScript, however, if you are familiar with Typscript feel free to choose this as well.
 
 [GitLab Yml Syntax References](https://docs.gitlab.com/ci/yaml/)
+
 This should help with your yml creation for this week.  You can see a tutorial here as well:
+
 [Tutorials](https://docs.gitlab.com/tutorials/build_application/)
 
 ## Complete all tasks.
