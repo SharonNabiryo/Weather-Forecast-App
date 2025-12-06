@@ -31,7 +31,6 @@ function App() {
     "Forecast data will appear below after you click Get Forecast."
   );
   const [clickedPosition, setClickedPosition] = useState(null);
-
   const [isLoading, setIsLoading] = useState(false);
 
   const { isLoaded } = useJsApiLoader({
@@ -53,7 +52,6 @@ function App() {
     try {
       setIsLoading(true);
       setStatusMessage("Loading forecast...");
-
       const data = await getWeatherForecast(latNum, lonNum);
       const periods = data.properties?.periods ?? [];
       setForecastPeriods(periods.slice(0, 4));
@@ -67,6 +65,38 @@ function App() {
     } finally {
       setIsLoading(false);
     }
+  }
+
+  //Navigator Geolocation Function
+  function handleUseMyLocation() {
+    if (!("geolocation" in navigator)) {
+      setStatusMessage("Geolocation is not supported by your browser.");
+      return;
+    }
+
+    setStatusMessage("Detecting your location...");
+    setIsLoading(true);
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+
+        const latStr = latitude.toFixed(6);
+        const lonStr = longitude.toFixed(6);
+
+        setLatitude(latStr);
+        setLongitude(lonStr);
+
+        handleGetForecast();
+      },
+      (error) => {
+        console.error("Geolocation error:", error);
+        setIsLoading(false);
+        setStatusMessage(
+          "Could not get your location. Please allow location access or enter coordinates manually."
+        );
+      }
+    );
   }
 
   function handleMapClick(event) {
@@ -111,6 +141,7 @@ function App() {
 
           <section>
             <h2 className="section-title">Enter Coordinates</h2>
+
             <form className="coords-form" onSubmit={handleGetForecast}>
               <div className="field">
                 <label htmlFor="latitude">Latitude</label>
@@ -134,6 +165,15 @@ function App() {
 
               <button type="submit" className="get-forecast-btn">
                 Get Forecast
+              </button>
+
+              {/* Geolocation Button  */}
+              <button
+                type="button"
+                className="get-forecast-btn"
+                onClick={handleUseMyLocation}
+              >
+                Use My Location
               </button>
             </form>
           </section>
