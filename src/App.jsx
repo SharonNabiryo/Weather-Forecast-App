@@ -1,8 +1,9 @@
 import { useState } from "react";
 import "./App.css";
 import { GoogleMap, InfoWindow, useJsApiLoader } from "@react-google-maps/api";
+import Loading from "./Loading.jsx";
 
-const defaultCenter = { lat: 41.6032, lng: -73.0877 }; // CT
+const defaultCenter = { lat: 41.6032, lng: -73.0877 };
 const mapContainerStyle = { width: "100%", height: "400px" };
 
 async function getWeatherForecast(lat, lon) {
@@ -31,6 +32,8 @@ function App() {
   );
   const [clickedPosition, setClickedPosition] = useState(null);
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const { isLoaded } = useJsApiLoader({
     id: "google-map-script",
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
@@ -48,7 +51,9 @@ function App() {
     }
 
     try {
+      setIsLoading(true);
       setStatusMessage("Loading forecast...");
+
       const data = await getWeatherForecast(latNum, lonNum);
       const periods = data.properties?.periods ?? [];
       setForecastPeriods(periods.slice(0, 4));
@@ -59,6 +64,8 @@ function App() {
       setStatusMessage(
         "Could not fetch weather data. Please try again for another location."
       );
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -133,7 +140,12 @@ function App() {
 
           <section>
             <h2 className="section-title">FORECAST</h2>
-            <p className="office-line">{statusMessage}</p>
+
+            {isLoading ? (
+              <Loading />
+            ) : (
+              <p className="office-line">{statusMessage}</p>
+            )}
 
             <div className="forecast-grid">
               {forecastPeriods.map((period) => (
