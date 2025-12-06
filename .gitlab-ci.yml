@@ -1,0 +1,25 @@
+# GitLab CI/CD for React/Vite app
+# Builds the app, then serves the production files via GitLab Pages
+
+image: node:18-alpine
+
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  script:
+    # Install dependencies
+    - npm ci
+    # Build the production bundle (outputs to dist/)
+    - npm run build
+    # Prepare GitLab Pages folder
+    - rm -rf public
+    - mkdir public
+    # Copy built files into public so Pages can serve them
+    - cp -r dist/* public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
