@@ -1,6 +1,11 @@
 # GitLab CI/CD for React/Vite app
 # Builds the app, then serves the production files via GitLab Pages
 
+image: node:18
+
+stages:
+  - deploy
+
 pages:
   stage: deploy
   script:
